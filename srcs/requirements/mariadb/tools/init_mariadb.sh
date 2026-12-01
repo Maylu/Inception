@@ -20,3 +20,4 @@ mariadb -e "GRANT ALL PRIVILEGES ON ${SQL_DATABASE}.* TO '${SQL_USER}'@'%' IDENT
 mariadb -e  "FLUSH PRIVILEGES;"
 mariadb-admin -u root -p${SQL_ROOT_PASSWORD} shutdown
 exec mariadbd-safe
+echo "Database ready"

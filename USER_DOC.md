@@ -1,78 +1,85 @@
+
 # User Documentation
 
-Ce projet sert à installer un système de stack permettant de démarrer un site WordPress avec Docker Compose.
+This project aims to set up a service stack that allows a WordPress website to run using Docker Compose.
 
-## Comprendre les services fournis par la stack
+## Understanding the services provided by the stack
 
-Nous avons en tout trois services, chacun installé dans son propre conteneur Docker.
+The stack consists of three services, each running in its own Docker container.
 
 ### NGINX
 
-Logiciel libre et open source qui fonctionne comme :
+Free and open-source software that can act as:
 
-- **Serveur web** : conçu pour servir des fichiers statiques.
-- **Reverse proxy** : intercepte les requêtes des clients et les transmet aux serveurs backend en protégeant leur identité.
-- **Répartiteur de charge** : distribue le trafic entrant sur plusieurs serveurs pour éviter la surcharge.
-- **Cache de contenu** : stocke temporairement les réponses pour accélérer le chargement des pages.
+- **Web server**: Designed to serve static files such as HTML, CSS, JavaScript and images.
+- **Reverse proxy**: Receives client requests and forwards them to backend servers, hiding their internal details from clients.
+- **Load balancer**: Distributes incoming traffic across multiple servers to prevent overloading a single server.
+- **Content cache**: Temporarily stores responses to speed up page loading and reduce the number of requests sent to backend servers.
 
 ### MariaDB
 
-Système de gestion de base de données, dérivé de MySQL.
+An open-source relational database management system derived from MySQL. It is used to store and manage the data required by WordPress.
 
 ### WordPress
 
-Système de gestion de contenu libre et open source qui permet de créer des sites internet, des blogs ou des boutiques en ligne.
+A free and open-source Content Management System (CMS) that allows users to create and manage websites, blogs and online stores.
 
-## Accéder au site web et au panneau d'administration
+## Accessing the website and the administration panel
 
-- **Site web** : https://gcamara.42.fr:443
-- **Panneau d'administration** : https://gcamara.42.fr:443/wp-admin
+- **Website**: https://gcamara.42.fr:443
+- **Administration panel**: https://gcamara.42.fr:443/wp-admin
 
-## Localiser et gérer les identifiants
+## Locating and managing credentials
 
-Les identifiants (credentials) sont stockés à deux endroits différents :
+The credentials are stored in two different locations:
 
-- `srcs/.env` : informations de base du compte.
-- `secrets/` : mots de passe et données sensibles.
+- `srcs/.env`: Contains basic account and configuration information.
+- `secrets/`: Contains passwords and other sensitive information.
 
-Ces informations doivent être changées avant que les conteneurs ne soient lancés *(à compléter : la phrase était inachevée dans ton texte)*.
+These credentials must be configured before starting the containers.
 
-## Vérifier que les services fonctionnent correctement
+For security reasons, make sure to use strong passwords and never share or publish these files on Git.
 
-Pour voir tous les conteneurs Docker (actifs ou non) :
+## Checking that the services are running correctly
+
+To display all Docker containers, whether they are running or stopped:
 
 ```bash
 docker ps -a
 ```
 
-ou :
+Alternatively, you can check the status of the services using Docker Compose:
 
 ```bash
 docker compose -f srcs/docker-compose.yml ps
 ```
 
-## Démarrer et arrêter le projet
+## Starting and stopping the project
 
-Construire les images et lancer les conteneurs :
+Build the images and start the containers:
 
 ```bash
 make
 ```
 
-Arrêter le projet :
+Stop the project:
 
 ```bash
 make stop
 ```
 
-Effacer le projet :
+Remove the project:
 
-Sans les volumes.
+Without removing volumes:
+
 ```bash
-make clean 
+make clean
 ```
 
-Avec les volumes.
+Including volumes:
+
 ```bash
-make fclean 
+make fclean
 ```
+
+**Warning:** Removing the volumes permanently deletes the persistent data stored in them, including the MariaDB database and WordPress files.

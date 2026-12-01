@@ -1,4 +1,3 @@
-# La version de l'application a telecharger
 FROM debian:bookworm
 
 RUN apt-get update && apt-get upgrade -y
@@ -20,10 +19,7 @@ COPY ./conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 
 RUN mkdir -p /var/www/wordpress
 
-# indique quel port nginx ecoute
 
 RUN chmod +x /usr/local/bin/*.sh
-
-# quand le dockerfile sera execute cette partie sera automatiquement execute
 
 ENTRYPOINT [ "/usr/local/bin/wp_init.sh" ]

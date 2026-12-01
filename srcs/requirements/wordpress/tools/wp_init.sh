@@ -16,6 +16,7 @@ cd /var/www/wordpress
 chmod -R 755 /var/www/wordpress
 
 if [ ! -f "/var/www/wordpress/wp-config.php" ]; then
+    echo "Creation config file"
     wp config create    --allow-root \
                 --dbname=$SQL_DATABASE \
                 --dbuser=$SQL_USER \
@@ -24,6 +25,7 @@ if [ ! -f "/var/www/wordpress/wp-config.php" ]; then
 fi
 
 if ! wp core is-installed --path='/var/www/wordpress' --allow-root; then
+    echo "Creation Admin and User"
     wp core install \
                 --url=https://gcamara.42.fr \
                 --title="Hello World" \
@@ -34,6 +36,8 @@ if ! wp core is-installed --path='/var/www/wordpress' --allow-root; then
                 --user_pass=$WP_USER_PASS \
                 --role=author --allow-root
 fi
+
+echo "Wordpress Ready"
 
 chown -R www-data:www-data /var/www/wordpress
 

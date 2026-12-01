@@ -1,12 +1,9 @@
-# run tous les services
 services:
   nginx:
     container_name: nginx
     build:
-  # mettre le nom de notre dockerimage
       context: requirements/nginx
       dockerfile: Dockerfile
-  # ex : 8080:80 expose le port 80 du conteneur sur le por 8080 de ka machine 
     ports:
       - "443:443"
     volumes:
@@ -14,15 +11,13 @@ services:
     networks:
       - inception
     env_file: .env
-    restart: on-failure
+    restart: unless-stopped
 
   wordpress:
     container_name: wordpress
     build:
-  # mettre le nom de notre dockerimage
       context: requirements/wordpress
       dockerfile: Dockerfile
-  # ex : 8080:80 expose le port 80 du conteneur sur le por 8080 de ka machine 
     expose:
       - "9000"
     volumes:
@@ -43,10 +38,8 @@ services:
   mariadb:
     container_name: mariadb
     build:
-  # mettre le nom de notre dockerimage
       context: requirements/mariadb
       dockerfile: Dockerfile
-  # ex : 8080:80 expose le port 80 du conteneur sur le por 8080 de ka machine 
     expose:
       - "3306"
     volumes:
@@ -62,7 +55,6 @@ services:
       SQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
     env_file: .env
   
-  # les donnees sont persistantes
 volumes:
     mariadb:
       driver: local
